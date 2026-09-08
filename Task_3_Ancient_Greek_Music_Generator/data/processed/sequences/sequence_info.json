@@ -1,0 +1,25 @@
+{
+  "sequence_length": 24,
+  "splits": {
+    "pretrain_train": {
+      "piece_count": 52,
+      "sample_count": 6812,
+      "output_file": "pretrain_train.npz"
+    },
+    "pretrain_validation": {
+      "piece_count": 6,
+      "sample_count": 813,
+      "output_file": "pretrain_validation.npz"
+    },
+    "pretrain_test": {
+      "piece_count": 7,
+      "sample_count": 1014,
+      "output_file": "pretrain_test.npz"
+    },
+    "historical_finetune": {
+      "piece_count": 2,
+      "sample_count": 99,
+      "output_file": "historical_finetune.npz"
+    }
+  }
+}

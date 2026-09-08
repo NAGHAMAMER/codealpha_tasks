@@ -1,0 +1,56 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime output
+outputs/
+*.tmp
+
+# Source datasets and local experiments
+data/raw/
+archive_local/
+
+# Regenerable intermediate corpora
+data/processed/corpus.json
+data/processed/training_corpus.json
+data/processed/model_corpus.json
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

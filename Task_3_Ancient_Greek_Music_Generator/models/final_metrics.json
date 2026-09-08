@@ -1,0 +1,38 @@
+{
+  "pretraining_test": {
+    "loss": 1.2150033300915177,
+    "pitch_accuracy": 0.4418145956607495,
+    "pitch_top3_accuracy": 0.7988165680473372,
+    "duration_accuracy": 0.6913214990138067,
+    "step_accuracy": 0.9418145956607495,
+    "complete_event_accuracy": 0.3155818540433925,
+    "samples": 1014
+  },
+  "historical_before_finetuning": {
+    "loss": 3.312363771477131,
+    "pitch_accuracy": 0.20202020202020202,
+    "pitch_top3_accuracy": 0.5050505050505051,
+    "duration_accuracy": 0.0707070707070707,
+    "step_accuracy": 0.25252525252525254,
+    "complete_event_accuracy": 0.010101010101010102,
+    "samples": 99
+  },
+  "historical_after_finetuning": {
+    "loss": 1.890520954372907,
+    "pitch_accuracy": 0.3333333333333333,
+    "pitch_top3_accuracy": 0.6060606060606061,
+    "duration_accuracy": 0.7474747474747475,
+    "step_accuracy": 0.35353535353535354,
+    "complete_event_accuracy": 0.09090909090909091,
+    "samples": 99
+  },
+  "supporting_test_after_finetuning": {
+    "loss": 1.2327585436653574,
+    "pitch_accuracy": 0.4447731755424063,
+    "pitch_top3_accuracy": 0.7919132149901381,
+    "duration_accuracy": 0.6804733727810651,
+    "step_accuracy": 0.9408284023668639,
+    "complete_event_accuracy": 0.3165680473372781,
+    "samples": 1014
+  }
+}

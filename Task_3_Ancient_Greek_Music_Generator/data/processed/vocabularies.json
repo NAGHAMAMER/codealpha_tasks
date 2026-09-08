@@ -1,0 +1,357 @@
+{
+  "representation": {
+    "pitch": "MIDI pitch relative to the first note of each piece",
+    "duration": "Length of the current note in quarterLength units",
+    "step": "Time from the previous note onset in quarterLength units"
+  },
+  "pitch": {
+    "size": 34,
+    "entries": [
+      {
+        "id": 0,
+        "value": -17,
+        "frequency": 2
+      },
+      {
+        "id": 1,
+        "value": -16,
+        "frequency": 2
+      },
+      {
+        "id": 2,
+        "value": -14,
+        "frequency": 7
+      },
+      {
+        "id": 3,
+        "value": -13,
+        "frequency": 5
+      },
+      {
+        "id": 4,
+        "value": -12,
+        "frequency": 65
+      },
+      {
+        "id": 5,
+        "value": -11,
+        "frequency": 23
+      },
+      {
+        "id": 6,
+        "value": -10,
+        "frequency": 72
+      },
+      {
+        "id": 7,
+        "value": -9,
+        "frequency": 147
+      },
+      {
+        "id": 8,
+        "value": -8,
+        "frequency": 75
+      },
+      {
+        "id": 9,
+        "value": -7,
+        "frequency": 336
+      },
+      {
+        "id": 10,
+        "value": -6,
+        "frequency": 81
+      },
+      {
+        "id": 11,
+        "value": -5,
+        "frequency": 522
+      },
+      {
+        "id": 12,
+        "value": -4,
+        "frequency": 488
+      },
+      {
+        "id": 13,
+        "value": -3,
+        "frequency": 292
+      },
+      {
+        "id": 14,
+        "value": -2,
+        "frequency": 875
+      },
+      {
+        "id": 15,
+        "value": -1,
+        "frequency": 85
+      },
+      {
+        "id": 16,
+        "value": 0,
+        "frequency": 1555
+      },
+      {
+        "id": 17,
+        "value": 1,
+        "frequency": 524
+      },
+      {
+        "id": 18,
+        "value": 2,
+        "frequency": 907
+      },
+      {
+        "id": 19,
+        "value": 3,
+        "frequency": 872
+      },
+      {
+        "id": 20,
+        "value": 4,
+        "frequency": 655
+      },
+      {
+        "id": 21,
+        "value": 5,
+        "frequency": 1106
+      },
+      {
+        "id": 22,
+        "value": 6,
+        "frequency": 125
+      },
+      {
+        "id": 23,
+        "value": 7,
+        "frequency": 764
+      },
+      {
+        "id": 24,
+        "value": 8,
+        "frequency": 160
+      },
+      {
+        "id": 25,
+        "value": 9,
+        "frequency": 246
+      },
+      {
+        "id": 26,
+        "value": 10,
+        "frequency": 160
+      },
+      {
+        "id": 27,
+        "value": 11,
+        "frequency": 32
+      },
+      {
+        "id": 28,
+        "value": 12,
+        "frequency": 119
+      },
+      {
+        "id": 29,
+        "value": 13,
+        "frequency": 5
+      },
+      {
+        "id": 30,
+        "value": 14,
+        "frequency": 24
+      },
+      {
+        "id": 31,
+        "value": 15,
+        "frequency": 11
+      },
+      {
+        "id": 32,
+        "value": 17,
+        "frequency": 2
+      },
+      {
+        "id": 33,
+        "value": 19,
+        "frequency": 2
+      }
+    ]
+  },
+  "duration": {
+    "size": 16,
+    "entries": [
+      {
+        "id": 0,
+        "value": 0.25,
+        "frequency": 1008
+      },
+      {
+        "id": 1,
+        "value": 0.3333,
+        "frequency": 15
+      },
+      {
+        "id": 2,
+        "value": 0.5,
+        "frequency": 6498
+      },
+      {
+        "id": 3,
+        "value": 0.75,
+        "frequency": 372
+      },
+      {
+        "id": 4,
+        "value": 1.0,
+        "frequency": 1783
+      },
+      {
+        "id": 5,
+        "value": 1.25,
+        "frequency": 2
+      },
+      {
+        "id": 6,
+        "value": 1.5,
+        "frequency": 224
+      },
+      {
+        "id": 7,
+        "value": 1.6667,
+        "frequency": 25
+      },
+      {
+        "id": 8,
+        "value": 2.0,
+        "frequency": 284
+      },
+      {
+        "id": 9,
+        "value": 2.25,
+        "frequency": 7
+      },
+      {
+        "id": 10,
+        "value": 2.75,
+        "frequency": 75
+      },
+      {
+        "id": 11,
+        "value": 3.0,
+        "frequency": 4
+      },
+      {
+        "id": 12,
+        "value": 3.25,
+        "frequency": 4
+      },
+      {
+        "id": 13,
+        "value": 3.5,
+        "frequency": 5
+      },
+      {
+        "id": 14,
+        "value": 3.75,
+        "frequency": 32
+      },
+      {
+        "id": 15,
+        "value": 4.0,
+        "frequency": 8
+      }
+    ]
+  },
+  "step": {
+    "size": 17,
+    "entries": [
+      {
+        "id": 0,
+        "value": 0.0,
+        "frequency": 67
+      },
+      {
+        "id": 1,
+        "value": 0.25,
+        "frequency": 998
+      },
+      {
+        "id": 2,
+        "value": 0.3333,
+        "frequency": 15
+      },
+      {
+        "id": 3,
+        "value": 0.5,
+        "frequency": 6485
+      },
+      {
+        "id": 4,
+        "value": 0.6667,
+        "frequency": 27
+      },
+      {
+        "id": 5,
+        "value": 0.75,
+        "frequency": 316
+      },
+      {
+        "id": 6,
+        "value": 0.9167,
+        "frequency": 29
+      },
+      {
+        "id": 7,
+        "value": 1.0,
+        "frequency": 1681
+      },
+      {
+        "id": 8,
+        "value": 1.25,
+        "frequency": 8
+      },
+      {
+        "id": 9,
+        "value": 1.5,
+        "frequency": 252
+      },
+      {
+        "id": 10,
+        "value": 1.6667,
+        "frequency": 24
+      },
+      {
+        "id": 11,
+        "value": 1.75,
+        "frequency": 4
+      },
+      {
+        "id": 12,
+        "value": 2.0,
+        "frequency": 215
+      },
+      {
+        "id": 13,
+        "value": 2.5,
+        "frequency": 57
+      },
+      {
+        "id": 14,
+        "value": 3.0,
+        "frequency": 90
+      },
+      {
+        "id": 15,
+        "value": 3.5,
+        "frequency": 11
+      },
+      {
+        "id": 16,
+        "value": 4.0,
+        "frequency": 67
+      }
+    ]
+  }
+}
