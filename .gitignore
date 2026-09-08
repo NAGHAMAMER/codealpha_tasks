@@ -1,0 +1,45 @@
+# Python environments
+**/.venv/
+**/venv/
+**/env/
+
+# Python cache and test artifacts
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+
+# Local configuration
+**/.env
+**/.env.*
+!**/.env.example
+
+# Frontend dependencies and builds
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Generated output and local archives
+**/outputs/
+**/archive_local/
+**/*.tmp
+**/*.log
+
+# Raw datasets
+**/data/raw/
+
+# Local vector databases
+**/chroma_db/
+**/chroma_data/
+
+# IDE and operating-system files
+**/.vscode/
+**/.idea/
+**/*.code-workspace
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+

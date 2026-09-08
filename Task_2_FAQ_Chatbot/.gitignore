@@ -1,0 +1,20 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Downloaded models and generated database
+backend/models/
+backend/data/chroma/
+
+# Local secrets and logs
+.env
+.env.*
+!.env.example
+*.log

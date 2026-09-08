@@ -1,0 +1,382 @@
+[
+  {
+    "id": "ai_definition",
+    "category": "AI foundations",
+    "question": "What is artificial intelligence?",
+    "answer": "Artificial intelligence is a field of computing that builds systems for tasks such as understanding language, recognizing images, and making predictions.",
+    "aliases": [
+      "What does AI mean?"
+    ]
+  },
+  {
+    "id": "ml_definition",
+    "category": "AI foundations",
+    "question": "What is machine learning?",
+    "answer": "Machine learning is a branch of AI in which systems learn patterns from data rather than relying only on explicitly written rules.",
+    "aliases": [
+      "Can you explain machine learning?"
+    ]
+  },
+  {
+    "id": "dataset_definition",
+    "category": "AI foundations",
+    "question": "What is a dataset?",
+    "answer": "A dataset is a collection of related examples, such as text, images, or table rows, used for analysis or for developing and evaluating models."
+  },
+  {
+    "id": "ai_vs_ml",
+    "category": "AI foundations",
+    "question": "What is the difference between AI and machine learning?",
+    "answer": "AI is the broader field of building systems for intelligent tasks. Machine learning is one approach within AI that learns patterns from data."
+  },
+  {
+    "id": "model_definition",
+    "category": "AI foundations",
+    "question": "What is a machine learning model?",
+    "answer": "A model is a learned mathematical function that maps inputs to outputs, such as predicting a price from a set of features."
+  },
+  {
+    "id": "training_vs_inference",
+    "category": "AI foundations",
+    "question": "What is the difference between training and inference?",
+    "answer": "Training adjusts a model using data. Inference uses the trained model to produce an output for a new input."
+  },
+  {
+    "id": "labels",
+    "category": "AI foundations",
+    "question": "What are labels in a dataset?",
+    "answer": "Labels are the target outputs associated with examples, such as a category name for an image or a known sale price."
+  },
+  {
+    "id": "features",
+    "category": "AI foundations",
+    "question": "What are features in machine learning?",
+    "answer": "Features are the input variables or representations a model uses to make predictions, such as numerical measurements or text embeddings."
+  },
+  {
+    "id": "ai_limitations",
+    "category": "AI foundations",
+    "question": "Can AI models make mistakes?",
+    "answer": "Yes. Models can fail because of limited data, bias, distribution changes, ambiguous inputs, or limitations in the model itself. Outputs should be evaluated in context."
+  },
+  {
+    "id": "chatbot_operation",
+    "category": "AI foundations",
+    "question": "How does this chatbot work?",
+    "answer": "This chatbot lightly preprocesses English text with NLTK, creates sentence embeddings, searches a local ChromaDB collection using cosine distance, and returns a stored FAQ answer if the match passes the configured checks."
+  },
+  {
+    "id": "python_learning",
+    "category": "Python",
+    "question": "How can I start learning Python?",
+    "answer": "Start with variables, data types, conditions, loops, and functions. Practice with small programs before moving to libraries and larger projects.",
+    "aliases": [
+      "What topics should a beginner learn first in Python?"
+    ]
+  },
+  {
+    "id": "python_lists",
+    "category": "Python",
+    "question": "What is a Python list?",
+    "answer": "A list is an ordered, mutable collection. It can hold multiple values, supports indexing, and can grow or shrink."
+  },
+  {
+    "id": "python_tuples",
+    "category": "Python",
+    "question": "What is the difference between a list and a tuple?",
+    "answer": "Lists are mutable, while tuples are immutable sequences. Both are ordered and support indexing."
+  },
+  {
+    "id": "python_dicts",
+    "category": "Python",
+    "question": "What is a Python dictionary?",
+    "answer": "A dictionary stores key-value pairs. Keys are unique and must be hashable, making dictionaries useful for looking up values by a meaningful key."
+  },
+  {
+    "id": "python_functions",
+    "category": "Python",
+    "question": "What is a function in Python?",
+    "answer": "A function is a reusable block of code defined with def. It can accept arguments and return a result."
+  },
+  {
+    "id": "python_exceptions",
+    "category": "Python",
+    "question": "How do I handle errors in Python?",
+    "answer": "Use try and except to handle expected exceptions. Catch specific exception types and provide meaningful recovery or error messages instead of silently hiding failures."
+  },
+  {
+    "id": "python_venv",
+    "category": "Python",
+    "question": "Why should I use a Python virtual environment?",
+    "answer": "A virtual environment isolates a project's Python dependencies from other projects and the system installation.",
+    "aliases": [
+      "What is the benefit of separate Python environments for different projects?",
+      "How can I prevent dependency conflicts between my Python projects?"
+    ]
+  },
+  {
+    "id": "python_pip",
+    "category": "Python",
+    "question": "What does pip do?",
+    "answer": "pip installs and manages Python packages. Running python -m pip helps select the pip associated with the intended Python interpreter."
+  },
+  {
+    "id": "python_json",
+    "category": "Python",
+    "question": "How can I read a JSON file in Python?",
+    "answer": "Open the file with UTF-8 encoding and use json.load to parse it. Validate the resulting structure before using the data."
+  },
+  {
+    "id": "python_requirements",
+    "category": "Python",
+    "question": "What is requirements.txt used for?",
+    "answer": "requirements.txt lists Python dependencies for installation with pip. Version constraints help manage compatibility, while exact pins improve reproducibility."
+  },
+  {
+    "id": "supervised_learning",
+    "category": "Machine learning",
+    "question": "What is supervised learning?",
+    "answer": "Supervised learning uses examples with known target outputs, such as emails labeled as spam or not spam."
+  },
+  {
+    "id": "unsupervised_learning",
+    "category": "Machine learning",
+    "question": "What is unsupervised learning?",
+    "answer": "Unsupervised learning searches for patterns in data without labeled target outputs. Clustering is a common example."
+  },
+  {
+    "id": "regression_classification",
+    "category": "Machine learning",
+    "question": "What is the difference between classification and regression?",
+    "answer": "Classification predicts categories, such as spam or not spam. Regression predicts numerical values, such as a house price."
+  },
+  {
+    "id": "overfitting",
+    "category": "Machine learning",
+    "question": "What is overfitting?",
+    "answer": "Overfitting happens when a model learns the training data too closely, including noise, and performs poorly on new data.",
+    "aliases": [
+      "Why does a model memorize training data instead of generalizing?",
+      "My training accuracy is high but test accuracy is low. What is this problem?"
+    ]
+  },
+  {
+    "id": "underfitting",
+    "category": "Machine learning",
+    "question": "What is underfitting?",
+    "answer": "Underfitting occurs when a model fails to capture useful patterns and performs poorly even on the training data."
+  },
+  {
+    "id": "data_splits",
+    "category": "Machine learning",
+    "question": "What is the difference between training validation and test data?",
+    "answer": "Training data fits the model. Validation data helps choose settings and compare models. Test data is reserved for evaluating the final model on unseen examples."
+  },
+  {
+    "id": "data_leakage",
+    "category": "Machine learning",
+    "question": "What is data leakage?",
+    "answer": "Data leakage happens when training or model selection uses information that would not be available at prediction time, leading to misleading evaluation results."
+  },
+  {
+    "id": "feature_scaling",
+    "category": "Machine learning",
+    "question": "Why do we scale numerical features?",
+    "answer": "Scaling makes feature magnitudes more comparable. It is important for many distance-based and gradient-based methods, though not every model requires it."
+  },
+  {
+    "id": "precision_recall",
+    "category": "Machine learning",
+    "question": "What is the difference between precision and recall?",
+    "answer": "Precision is the fraction of predicted positives that are correct. Recall is the fraction of actual positives that the model finds."
+  },
+  {
+    "id": "cross_validation",
+    "category": "Machine learning",
+    "question": "What is cross-validation?",
+    "answer": "Cross-validation evaluates a model across multiple training and validation splits. The splitting strategy should respect time order or groups when the data requires it."
+  },
+  {
+    "id": "dl_definition",
+    "category": "Deep learning",
+    "question": "What is deep learning?",
+    "answer": "Deep learning uses neural networks with multiple layers to learn representations from data."
+  },
+  {
+    "id": "neural_network",
+    "category": "Deep learning",
+    "question": "What is a neural network?",
+    "answer": "A neural network combines layers of numerical operations with learned parameters, often using nonlinear activation functions to represent complex relationships."
+  },
+  {
+    "id": "activation_function",
+    "category": "Deep learning",
+    "question": "What is an activation function?",
+    "answer": "An activation function transforms a neuron's output. Nonlinear activations allow a network to learn relationships beyond a purely linear mapping."
+  },
+  {
+    "id": "loss_function",
+    "category": "Deep learning",
+    "question": "What is a loss function?",
+    "answer": "A loss function measures how far model predictions are from the desired targets. Training aims to reduce this objective."
+  },
+  {
+    "id": "backpropagation",
+    "category": "Deep learning",
+    "question": "What is backpropagation?",
+    "answer": "Backpropagation uses the chain rule to calculate gradients of the loss with respect to network parameters. An optimizer uses those gradients to update the parameters."
+  },
+  {
+    "id": "learning_rate",
+    "category": "Deep learning",
+    "question": "What is the learning rate?",
+    "answer": "The learning rate controls the size of optimization updates. A value that is too high may destabilize training, while a very low value may make learning slow."
+  },
+  {
+    "id": "epoch_batch",
+    "category": "Deep learning",
+    "question": "What is the difference between an epoch and a batch?",
+    "answer": "An epoch is one pass through the training dataset. A batch is a subset of examples processed together during that pass."
+  },
+  {
+    "id": "cnn",
+    "category": "Deep learning",
+    "question": "What is a convolutional neural network?",
+    "answer": "A convolutional neural network uses filters to learn local patterns. CNNs are commonly used with images and other data with spatial structure."
+  },
+  {
+    "id": "transfer_learning",
+    "category": "Deep learning",
+    "question": "What is transfer learning?",
+    "answer": "Transfer learning reuses knowledge from a model trained on one task or dataset to help solve a related task, often reducing data and compute needs."
+  },
+  {
+    "id": "fine_tuning",
+    "category": "Deep learning",
+    "question": "What is fine-tuning?",
+    "answer": "Fine-tuning continues training a pretrained model on task-specific data, updating some or all of its parameters."
+  },
+  {
+    "id": "nlp_definition",
+    "category": "NLP and retrieval",
+    "question": "What is natural language processing?",
+    "answer": "Natural language processing, or NLP, focuses on processing human language. Applications include translation, text classification, and information retrieval."
+  },
+  {
+    "id": "tokenization",
+    "category": "NLP and retrieval",
+    "question": "What is tokenization?",
+    "answer": "Tokenization splits text into units such as words, subwords, or characters. The appropriate tokenizer depends on the task and model."
+  },
+  {
+    "id": "stemming",
+    "category": "NLP and retrieval",
+    "question": "What is stemming?",
+    "answer": "Stemming reduces words to simplified forms using rules. The result may not be a dictionary word, but can help group related word forms."
+  },
+  {
+    "id": "lemmatization",
+    "category": "NLP and retrieval",
+    "question": "What is lemmatization?",
+    "answer": "Lemmatization maps word forms to dictionary base forms, often using vocabulary and grammatical information."
+  },
+  {
+    "id": "stop_words",
+    "category": "NLP and retrieval",
+    "question": "What are stop words?",
+    "answer": "Stop words are frequent words sometimes removed in text processing. Removing them is task-dependent and can lose meaning, especially for negation or sentence embeddings."
+  },
+  {
+    "id": "tfidf",
+    "category": "NLP and retrieval",
+    "question": "What is TF-IDF?",
+    "answer": "TF-IDF weights terms using their frequency in a document and their rarity across documents. It provides a sparse numerical representation useful for lexical search."
+  },
+  {
+    "id": "embeddings",
+    "category": "NLP and retrieval",
+    "question": "What are sentence embeddings?",
+    "answer": "Sentence embeddings are dense vectors produced by a model to represent text. Related meanings are often mapped to nearby vectors, though similarity is not guaranteed to capture every distinction."
+  },
+  {
+    "id": "cosine_similarity",
+    "category": "NLP and retrieval",
+    "question": "What is cosine similarity?",
+    "answer": "Cosine similarity compares the direction of two vectors using their dot product divided by the product of their lengths. It is a similarity score, not a probability of correctness."
+  },
+  {
+    "id": "vector_database",
+    "category": "NLP and retrieval",
+    "question": "What is a vector database?",
+    "answer": "A vector database stores embeddings with related data and provides similarity search. ChromaDB is one option that can run locally with persistent storage.",
+    "aliases": [
+      "How are embedding vectors stored and searched?"
+    ]
+  },
+  {
+    "id": "rag",
+    "category": "NLP and retrieval",
+    "question": "What is retrieval-augmented generation?",
+    "answer": "RAG retrieves relevant information and supplies it to a generative model as context. This FAQ chatbot performs retrieval only and returns stored answers without a generative model."
+  },
+  {
+    "id": "api_definition",
+    "category": "APIs and development",
+    "question": "What is an API?",
+    "answer": "An API is an interface that lets software components communicate using defined operations, inputs, and outputs."
+  },
+  {
+    "id": "fastapi",
+    "category": "APIs and development",
+    "question": "What is FastAPI?",
+    "answer": "FastAPI is a Python framework for building web APIs with type-based validation and automatically generated API documentation."
+  },
+  {
+    "id": "rest",
+    "category": "APIs and development",
+    "question": "What is a REST API?",
+    "answer": "A REST-style API commonly exposes resources through URLs and uses HTTP methods such as GET and POST to interact with them."
+  },
+  {
+    "id": "get_post",
+    "category": "APIs and development",
+    "question": "What is the difference between GET and POST?",
+    "answer": "GET retrieves a representation of a resource. POST submits data for processing or resource creation. Sensitive data should not be placed in URL query strings."
+  },
+  {
+    "id": "http_status",
+    "category": "APIs and development",
+    "question": "What do HTTP status codes mean?",
+    "answer": "HTTP status codes describe the outcome of a request. The 2xx range indicates success, 4xx indicates client-side request issues, and 5xx indicates server-side failures."
+  },
+  {
+    "id": "input_validation",
+    "category": "APIs and development",
+    "question": "Why is input validation important in an API?",
+    "answer": "Validation checks that incoming data has the expected type, structure, and limits before processing. It helps return clear errors and prevents malformed requests from reaching application logic."
+  },
+  {
+    "id": "frontend_backend",
+    "category": "APIs and development",
+    "question": "What is the difference between frontend and backend?",
+    "answer": "The frontend handles the user interface and browser interactions. The backend handles server-side processing, data access, and application services."
+  },
+  {
+    "id": "git",
+    "category": "APIs and development",
+    "question": "Why should I use Git?",
+    "answer": "Git tracks changes to project files, supports branches, and helps developers collaborate and inspect project history."
+  },
+  {
+    "id": "unit_tests",
+    "category": "APIs and development",
+    "question": "What is a unit test?",
+    "answer": "A unit test checks a focused piece of behavior with controlled inputs and expected outputs. External services are often replaced with test doubles."
+  },
+  {
+    "id": "secrets",
+    "category": "APIs and development",
+    "question": "How should I handle API keys in a project?",
+    "answer": "Keep keys out of source code and public repositories. Use environment variables or a suitable secret manager, exclude local secret files from Git, and rotate exposed keys."
+  }
+]
