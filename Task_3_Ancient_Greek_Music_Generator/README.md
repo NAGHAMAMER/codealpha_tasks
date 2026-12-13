@@ -1,178 +1,235 @@
-# CodeAlpha Blister Detection and Tracking
+# Echoes of Hellas — Ancient Greek-Inspired Music Generator
 
-A focused real-time computer vision project developed for **Task 4 of the CodeAlpha Artificial Intelligence Internship**.
+A full-stack AI music generation application developed for **Task 3 of the CodeAlpha Artificial Intelligence Internship**. Echoes of Hellas generates symbolic melodies inspired by Ancient Greek music using a fine-tuned, multi-head Long Short-Term Memory (LSTM) model built with PyTorch.
 
-OpenCV captures frames from a local webcam, a fine-tuned YOLO model detects medicine blister packs, and BoT-SORT assigns tracking IDs and movement trails. The frontend is built with React and Material UI, while FastAPI manages the camera session and streams annotated frames to the interface.
+The project combines musical data preparation, sequence modeling, controlled autoregressive generation, a FastAPI backend, and an interactive React frontend. Generated melodies can be played in the browser and exported for further use.
 
 ## Features
 
-- Real-time webcam capture using OpenCV.
-- YOLO-based blister pack detection.
-- BoT-SORT tracking with ReID and camera-motion compensation.
-- Bounding boxes, labels, confidence scores, tracking IDs, and optional movement trails.
-- Camera selection, mirrored preview, and an adjustable confidence threshold.
-- Responsive English interface built with React and Material UI.
-- Local operation without Docker, cloud inference, or API keys.
-- Automated backend and frontend API-client tests.
-
-## Assignment Coverage
-
-| Requirement | Implementation |
-| --- | --- |
-| Real-time input | Local webcam opened with OpenCV |
-| Object detection | Fine-tuned YOLO model in `backend/models/best.pt` |
-| Frame processing | YOLO inference and OpenCV annotation |
-| Object tracking | BoT-SORT with ReID |
-| Visual output | Box, `blister` label, confidence, track ID, and optional trail |
-
-The assignment allows webcam or video input. This implementation intentionally uses the webcam only to keep the project focused. It does not upload media, recognize medicine brands, or evaluate medicine quality.
+- Generate new melodies from historical musical context windows.
+- Predict relative pitch, note duration, and the time step between consecutive note onsets through three separate output heads.
+- Control melody length, root note, tempo, sampling temperature (creativity), and random seed.
+- Use top-k and temperature-based sampling to introduce controlled variation.
+- Run model inference locally on a CPU without external AI APIs.
+- Preview generated melodies with Tone.js and download MIDI and JSON files.
+- Explore the generation API through interactive Swagger documentation.
 
 ## Technology Stack
 
 | Layer | Technologies |
 | --- | --- |
+| Deep learning | Python, PyTorch, multi-head LSTM |
+| Music and data processing | music21, NumPy, MIDI |
+| Backend | FastAPI, Pydantic, Uvicorn |
 | Frontend | React, Material UI, Vite |
-| Backend | Python, FastAPI, Pydantic, Uvicorn |
-| Computer Vision | Ultralytics YOLO, OpenCV |
-| Tracking | BoT-SORT with ReID |
-| Testing | pytest, FastAPI TestClient, Node test runner |
+| Audio playback | Tone.js |
+| Testing | pytest, HTTPX, Vitest |
+
+## Dataset and Training Strategy
+
+The model follows a two-stage transfer learning approach:
+
+1. **Pretraining:** learn musical sequence patterns from Greek Aegean folk music.
+2. **Fine-tuning:** adapt the pretrained model to historical musical material, including the Seikilos Epitaph and the First Delphic Hymn.
+
+Musical events are represented using relative pitch, duration, and onset step. These features are mapped to discrete vocabularies and organized into sequence windows for next-event prediction. Relative pitch allows the resulting melody to be reconstructed around a selected root note.
+
+The historical material is limited; Greek folk music is used as related musical material rather than as evidence of how Ancient Greek music actually sounded. The generated output is a creative interpretation, not a historically verified reconstruction.
+
+## Model Architecture
+
+The neural network uses a separate embedding for each of the three input features. Their embeddings are concatenated and passed into a shared LSTM. The final hidden representation is used by three independent classification heads to predict the next event.
+
+```text
+Relative pitch IDs     Duration IDs      Step IDs
+        |                   |                |
+    Embedding           Embedding        Embedding
+        +-------------------+----------------+
+                            |
+                  Concatenated features
+                            |
+                        Shared LSTM
+                            |
+                  Final hidden representation
+                   /          |           \
+             Pitch head  Duration head  Step head
+                   \          |           /
+                     Next musical event
+```
+
+The generator samples each prediction, appends the resulting event to its context, and repeats the process until the requested event count is reached. The inference implementation prevents zero-step sampling and constrains reconstructed MIDI pitches to a playable range.
+
+## Application Workflow
+
+```text
+React interface
+      |
+      v
+FastAPI generation endpoint
+      |
+      v
+Historical seed window + fine-tuned LSTM
+      |
+      v
+Autoregressive event generation
+      |
+      v
+MIDI and JSON export + response events
+      |
+      v
+Browser playback and file downloads
+```
 
 ## Project Structure
 
 ```text
-backend/
-  config/botsort_blister.yaml
-  models/best.pt
-  models/model_info.json
-  services/
-  tests/
-  main.py
-  routes.py
-  schemas.py
-  settings.py
-  requirements.txt
-  requirements-dev.txt
-frontend/
-  src/components/
-  src/hooks/
-  src/services/
-  src/App.jsx
-  src/main.jsx
-  src/theme.js
-  index.html
-  package.json
-  package-lock.json
-  vite.config.js
-.gitignore
-README.md
+CodeAlpha_AncientGreekMusicGenerator/
+├── backend/                  # FastAPI application and services
+│   ├── main.py
+│   ├── routes.py
+│   ├── schemas.py
+│   └── services/
+│       └── music_service.py
+├── data/
+│   └── processed/            # Prepared musical data
+├── frontend/                 # React application
+├── models/                   # Model checkpoints
+├── notebooks/                # Data preparation and modeling work
+├── src/                      # Core music generation logic
+│   ├── model.py
+│   ├── generation.py
+│   └── midi_writer.py
+├── requirements.txt
+├── requirements-dev.txt
+├── .gitignore
+└── README.md
 ```
 
-## Installation on Windows
+The application expects these artifacts at startup:
 
-Python 3.11 and a supported Node.js version are recommended.
+- `models/ancient_greek_music_final.pt`
+- `data/processed/sequences/historical_finetune.npz`
 
-### Backend
+Generated MIDI and JSON files are written to `outputs/api/`, which is created automatically.
+
+## Installation and Local Setup
+
+Install a Python version compatible with the pinned requirements, Node.js compatible with the project's Vite version, and Git. The following commands use Windows PowerShell.
+
+### 1. Clone the repository
 
 ```powershell
-cd D:\AI_Projects\CodeAlpha_BlisterTracking\backend
-py -3.11 -m venv .venv
+git clone https://github.com/NAGHAMAMER/CodeAlpha_AncientGreekMusicGenerator.git
+cd CodeAlpha_AncientGreekMusicGenerator
+```
+
+### 2. Install Python dependencies
+
+From the project root:
+
+```powershell
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Frontend
+Ensure the model checkpoint and processed historical sequence file listed above are available before starting the API.
+
+### 3. Start the backend
+
+From the project root:
 
 ```powershell
-cd D:\AI_Projects\CodeAlpha_BlisterTracking\frontend
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8004 --reload
+```
+
+- API: http://127.0.0.1:8004
+- Health check: http://127.0.0.1:8004/health
+- Swagger UI: http://127.0.0.1:8004/docs
+
+### 4. Start the frontend
+
+Open a second terminal from the project root:
+
+```powershell
+cd frontend
 npm ci
-```
-
-## Running the Project
-
-Run the backend and frontend in two separate PowerShell terminals.
-
-### Terminal 1 — Backend
-
-```powershell
-cd D:\AI_Projects\CodeAlpha_BlisterTracking\backend
-.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8003
-```
-
-Wait until the backend displays `Application startup complete`.
-
-### Terminal 2 — Frontend
-
-```powershell
-cd D:\AI_Projects\CodeAlpha_BlisterTracking\frontend
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 in the browser.
+Open http://localhost:5173 in your browser.
 
-Backend health endpoint: http://127.0.0.1:8003/health
+## Generation Parameters
 
-## How to Use
+| Parameter | Default | Description |
+| --- | ---: | --- |
+| `event_count` | 64 | Number of musical events (16–256) |
+| `root_midi` | 64 | Root MIDI note (48–72) |
+| `tempo_bpm` | 84 | Playback tempo (40–200 BPM) |
+| `creativity` | 0.85 | Sampling temperature (0.40–1.30) |
+| `random_seed` | 2026 | Seed for reproducible sampling |
+| `historical_seed_index` | 0 | Historical context window index (0–98) |
 
-1. Select the correct camera index. Start with **Camera 0**.
-2. Keep **Mirror camera** enabled for a mirror-style preview.
-3. Start with a detection threshold of **0.35**.
-4. Enable **Show movement trail** if desired.
-5. Click **Start tracking**.
-6. Place one complete blister pack clearly inside the frame.
-7. Move it slowly to demonstrate the box, track ID, and trail.
-8. Click **Stop** to release the camera.
+Lower creativity values favor more probable events; higher values increase sampling variation. A fixed random seed and unchanged generation settings support reproducible results with the same model and runtime.
 
-Increasing the threshold reduces weak detections but may lose the object during blur or fast movement. IDs are temporary and may change after a long occlusion or after leaving and re-entering the frame.
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/` | API status |
+| GET | `/health` | Service and model readiness |
+| POST | `/api/generations` | Generate a melody |
+| GET | `/api/generations/{generation_id}/midi` | Download generated MIDI |
+| GET | `/api/generations/{generation_id}/json` | Download generated event data and metadata |
+
+### Example generation request
+
+Send the following JSON to `POST /api/generations` using Swagger UI:
+
+```json
+{
+  "event_count": 64,
+  "root_midi": 64,
+  "tempo_bpm": 84,
+  "creativity": 0.85,
+  "random_seed": 2026,
+  "historical_seed_index": 0
+}
+```
+
+The response contains the generation ID, model stage, generation settings, musical events, and download URLs.
 
 ## Testing
 
 ### Backend
 
+Run from the project root:
+
 ```powershell
-cd D:\AI_Projects\CodeAlpha_BlisterTracking\backend
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m pytest -q --run-model
 ```
 
 ### Frontend
 
+Run from the `frontend/` directory:
+
 ```powershell
-cd D:\AI_Projects\CodeAlpha_BlisterTracking\frontend
 npm test
 npm run build
 ```
 
-## Detection and Tracking Pipeline
+## Limitations
 
-1. OpenCV captures a frame from the selected webcam.
-2. The frame is resized and optionally mirrored.
-3. YOLO detects visible blister packs.
-4. The application keeps only the `blister` class.
-5. BoT-SORT associates detections across consecutive frames.
-6. Each confirmed track receives a temporary ID.
-7. OpenCV draws the box, label, confidence, ID, and trail.
-8. FastAPI streams the annotated frame to React using MJPEG.
+- The historical fine-tuning corpus is small and cannot represent the full diversity of Ancient Greek music.
+- The generator produces symbolic musical events rather than directly synthesizing recorded audio.
+- The model focuses on melodic sequences rather than full orchestration or complex multi-track composition.
+- Output quality is affected by training data, historical context, and sampling settings.
+- The API is intended for local educational use; production deployment would require additional security and operational controls.
 
-## Model and Tracking Notes
-
-- The application requests only model class `1: blister`.
-- ReID supports track association but does not identify the medicine or brand.
-- Track IDs and trail history are held temporarily in memory.
-- Tracking cannot correct a missed or inaccurate detector result.
-- Fast movement, reflections, blur, poor lighting, and occlusion can reduce stability.
-
-## Privacy and Limitations
-
-- Camera frames are processed locally and are not recorded or uploaded.
-- The project does not capture audio.
-- Detection confidence is not a medicine-quality or safety score.
-- The backend is intended for local educational use and should not be exposed publicly.
-
-## Repository
-
-[GitHub — CodeAlpha BlisterTracking](https://github.com/NAGHAMAMER/CodeAlpha_BlisterTracking)
-
-## Author
+## Repository and Author
 
 Developed by **Nagham Amer** as part of the CodeAlpha Artificial Intelligence Internship.
+
+- [Project repository](https://github.com/NAGHAMAMER/CodeAlpha_AncientGreekMusicGenerator)
+- [GitHub profile](https://github.com/NAGHAMAMER)
